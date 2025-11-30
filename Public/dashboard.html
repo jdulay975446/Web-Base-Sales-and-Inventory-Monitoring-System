@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WSIMS Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>WSIMS</h2>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Sales</a></li>
+                <li><a href="#">Inventory</a></li>
+                <li>
+                    <form action="/logout" method="POST">
+                        <button class="logout-btn" type="submit">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <header>
+            <h1>Welcome, <span id="username"></span></h1>
+        </header>
+        <section class="cards">
+            <div class="card">
+                <h3>Total Products</h3>
+                <p>0</p>
+            </div>
+            <div class="card">
+                <h3>Total Sales</h3>
+                <p>0</p>
+            </div>
+            <div class="card">
+                <h3>Inventory Status</h3>
+                <p>0 Items</p>
+            </div>
+        </section>
+        <section class="table-section">
+            <h2>Recent Sales</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4">No data available</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script>
+// Fetch username from session
+fetch('/get-username')
+.then(res => res.json())
+.then(data => {
+    if(data.username){
+        document.getElementById('username').textContent = data.username;
+    } else {
+        window.location.href = '/';
+    }
+});
+</script>
+</body>
+</html>
